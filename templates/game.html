@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}
+{% block title %}Game{% endblock %}
+{% block body %}
+<h2>Halo, {{ user.username }}</h2>
+<p>ID: <code>{{ user.id }}</code></p>
+<p>Diamonds: {{ user.diamonds }} | Energi: {{ user.energy }}</p>
+
+<h3>Main Batu-Kertas-Gunting (1 energi)</h3>
+<form method="post">
+  <input type="hidden" name="action" value="play">
+  <label><input type="radio" name="move" value="batu" required> Batu</label><br>
+  <label><input type="radio" name="move" value="kertas"> Kertas</label><br>
+  <label><input type="radio" name="move" value="gunting"> Gunting</label><br>
+  <button type="submit">Main</button>
+</form>
+
+<h3>Shop: Beli Energi (1 energi = 10 diamonds)</h3>
+<form method="post">
+  <input type="hidden" name="action" value="buy_energy">
+  <label>Jumlah energi<br>
+    <input name="qty" type="number" min="1" required>
+  </label><br>
+  <button type="submit">Beli</button>
+</form>
+
+<h3>Riwayat Pertandingan</h3>
+<ul>
+{% for m in matches %}
+    <li>{{ m['ts'] }} — Kamu: {{ m['player_move'] }}, Komputer: {{ m['computer_move'] }}, Hasil: {{ m['result'] }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

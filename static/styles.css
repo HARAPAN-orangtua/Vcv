@@ -1,0 +1,8 @@
+body{font-family:sans-serif;background:#0b1220;color:#e6eef8;padding:18px}
+.wrap{max-width:900px;margin:0 auto}
+nav a{margin-right:10px;color:#9fbff8}
+.content{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;margin-top:12px}
+.msgs{background:#081226;padding:8px;border-radius:8px}
+code{background:#071226;padding:2px 6px;border-radius:6px}
+button{background:#60a5fa;color:#042033;padding:8px 10px;border-radius:8px;border:none}
+input{padding:6px;margin:6px 0}

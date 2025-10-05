@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}RPS Game{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <nav>
+      <a href="/">Home</a>
+      <a href="/signup">Signup</a>
+      <a href="/login">Login</a>
+      <a href="/game">Game</a>
+      <a href="/topup">Top-up</a>
+      {% if session.user_id %}<a href="/logout">Logout</a>{% endif %}
+    </nav>
+    <section class="content">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <ul class="msgs">{% for m in messages %}<li>{{m}}</li>{% endfor %}</ul>
+        {% endif %}
+      {% endwith %}
+      {% block body %}{% endblock %}
+    </section>
+  </main>
+</body>
+</html>

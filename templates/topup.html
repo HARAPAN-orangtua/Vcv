@@ -1,0 +1,11 @@
+{% extends 'layout.html' %}
+{% block title %}Top-up{% endblock %}
+{% block body %}
+<h2>Top-up by ID (simulasi)</h2>
+<form method="post">
+  <label>Target ID<br><input name="target_id"></label><br>
+  <label>Jumlah diamonds<br><input name="amount" type="number" min="1" value="10"></label><br>
+  <button type="submit">Top-up</button>
+</form>
+<p>Gunakan ID yang muncul saat signup.</p>
+{% endblock %}
